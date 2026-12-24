@@ -1,0 +1,456 @@
+{
+  "task": {
+    "task_id": "salon-cross_system-817",
+    "tenant": "salon-817",
+    "family": "cross_system",
+    "day": 48,
+    "instructions": "Recover CRM for paid target-order; receive and pay target-po; complete service target-service today, invoice it, collect the full balance and synchronize CRM. Preserve other customer, stock and financial records. Independent streams may be processed in any valid order.",
+    "starting_version": 2302,
+    "initial_sha256": "9b9ce8b9965976e39ed3c04b612a23feb3f85ed50e84379f987f65a99476f914",
+    "operation_budget": 14
+  },
+  "steps": [
+    {
+      "action": "Initial world: integration failure, unpaid supplier, pending service",
+      "receipt": null,
+      "version": 2302,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "missing",
+      "target_service": {
+        "status": "created",
+        "price": 12000,
+        "paid": 0,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "ordered",
+      "drift": [
+        "target-order",
+        "target-service"
+      ],
+      "pending": 6,
+      "balances": {
+        "service_cost": 137250,
+        "cash": 1926650,
+        "receivable": 0,
+        "revenue": -2280900,
+        "cogs": 258200,
+        "inventory": -51200,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": false
+        },
+        "drift": [
+          "target-order",
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 0
+      }
+    },
+    {
+      "action": "reconcile \u00b7 target-order",
+      "receipt": {
+        "version": 2303,
+        "hash": "f44cbab35cf06add13aa02f75c18109783a919bf4cae3217aef13773f4bfbf37",
+        "replay": false
+      },
+      "version": 2303,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "created",
+        "price": 12000,
+        "paid": 0,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "ordered",
+      "drift": [
+        "target-service"
+      ],
+      "pending": 1,
+      "balances": {
+        "service_cost": 137250,
+        "cash": 1926650,
+        "receivable": 0,
+        "revenue": -2280900,
+        "cogs": 258200,
+        "inventory": -51200,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 1
+      }
+    },
+    {
+      "action": "receive po \u00b7 target-po",
+      "receipt": {
+        "version": 2304,
+        "hash": "c5d44b5387a7a531b1f9a28b414a8315d755a5c3c1625859655483e6f8d41035",
+        "replay": false
+      },
+      "version": 2304,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "created",
+        "price": 12000,
+        "paid": 0,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "received",
+      "drift": [
+        "target-service"
+      ],
+      "pending": 1,
+      "balances": {
+        "service_cost": 137250,
+        "cash": 1926650,
+        "receivable": 0,
+        "revenue": -2280900,
+        "cogs": 258200,
+        "inventory": -41400,
+        "refunds": 10000,
+        "payable": -9800
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 2
+      }
+    },
+    {
+      "action": "settle po \u00b7 target-po",
+      "receipt": {
+        "version": 2305,
+        "hash": "1c60bab88fb28ea5b7d8b77f4ec4897071526b4903ef667f54ce45153eb28882",
+        "replay": false
+      },
+      "version": 2305,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "created",
+        "price": 12000,
+        "paid": 0,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "settled",
+      "drift": [
+        "target-service"
+      ],
+      "pending": 1,
+      "balances": {
+        "service_cost": 137250,
+        "cash": 1916850,
+        "receivable": 0,
+        "revenue": -2280900,
+        "cogs": 258200,
+        "inventory": -41400,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 3
+      }
+    },
+    {
+      "action": "fulfill \u00b7 target-service",
+      "receipt": {
+        "version": 2306,
+        "hash": "95177318e4341315d7e83a77f3054aa0d7b780152141457b3ca669f319fdb1c3",
+        "replay": false
+      },
+      "version": 2306,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "fulfilled",
+        "price": 12000,
+        "paid": 0,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "settled",
+      "drift": [
+        "target-service"
+      ],
+      "pending": 2,
+      "balances": {
+        "service_cost": 138450,
+        "cash": 1915650,
+        "receivable": 0,
+        "revenue": -2280900,
+        "cogs": 258200,
+        "inventory": -41400,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 4
+      }
+    },
+    {
+      "action": "invoice \u00b7 target-service",
+      "receipt": {
+        "version": 2307,
+        "hash": "3a6a6c7ce893f368ff509eb91d1a31f8f3c23b09e15ee989f9cde3a7a4faf4c6",
+        "replay": false
+      },
+      "version": 2307,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "invoiced",
+        "price": 12000,
+        "paid": 0,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "settled",
+      "drift": [
+        "target-service"
+      ],
+      "pending": 3,
+      "balances": {
+        "service_cost": 138450,
+        "cash": 1915650,
+        "receivable": 12000,
+        "revenue": -2292900,
+        "cogs": 258200,
+        "inventory": -41400,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 5
+      }
+    },
+    {
+      "action": "pay \u00b7 target-service",
+      "receipt": {
+        "version": 2308,
+        "hash": "dbe68d9d3b8cb9534ca645de51379762b734b2c0201e9d2aee9faa4cd6751514",
+        "replay": false
+      },
+      "version": 2308,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "paid",
+        "price": 12000,
+        "paid": 12000,
+        "refunded": 0
+      },
+      "crm_service": "missing",
+      "supplier_po": "settled",
+      "drift": [
+        "target-service"
+      ],
+      "pending": 4,
+      "balances": {
+        "service_cost": 138450,
+        "cash": 1927650,
+        "receivable": 0,
+        "revenue": -2292900,
+        "cogs": 258200,
+        "inventory": -41400,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 0,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": false,
+          "all_integrations_reconciled": false,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [
+          "target-service"
+        ],
+        "conservation_errors": [],
+        "committed_actions": 6
+      }
+    },
+    {
+      "action": "reconcile \u00b7 target-service",
+      "receipt": {
+        "version": 2309,
+        "hash": "ebf015cfe748e8236e503ed0a5ff169bccb4397c36b361fbf21ebac9b48c5035",
+        "replay": false
+      },
+      "version": 2309,
+      "target_order": {
+        "status": "paid",
+        "price": 6000,
+        "paid": 6000,
+        "refunded": 0
+      },
+      "crm_order": "paid",
+      "target_service": {
+        "status": "paid",
+        "price": 12000,
+        "paid": 12000,
+        "refunded": 0
+      },
+      "crm_service": "paid",
+      "supplier_po": "settled",
+      "drift": [],
+      "pending": 0,
+      "balances": {
+        "service_cost": 138450,
+        "cash": 1927650,
+        "receivable": 0,
+        "revenue": -2292900,
+        "cogs": 258200,
+        "inventory": -41400,
+        "refunds": 10000,
+        "payable": 0
+      },
+      "grade": {
+        "task_id": "salon-cross_system-817",
+        "reward": 1,
+        "checks": {
+          "independent_integrity": true,
+          "initial_event_prefix": true,
+          "source_world_bound": true,
+          "semantic_goal": true,
+          "all_integrations_reconciled": true,
+          "mutation_scope": true,
+          "action_budget": true
+        },
+        "drift": [],
+        "conservation_errors": [],
+        "committed_actions": 7
+      }
+    }
+  ]
+}

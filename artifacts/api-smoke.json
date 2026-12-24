@@ -1,0 +1,24 @@
+{
+  "passed": 18,
+  "total": 18,
+  "checks": {
+    "public_task_only": true,
+    "grade_route_absent": true,
+    "fault_tool_absent": true,
+    "cross_tenant_read_denied": true,
+    "cross_tenant_write_denied": true,
+    "query_pagination": true,
+    "separate_crm_drift_visible": true,
+    "source_paid": true,
+    "initial_fail": true,
+    "stale_atomic": true,
+    "step_1": true,
+    "step_2": true,
+    "step_3": true,
+    "step_4": true,
+    "step_5": true,
+    "step_6": true,
+    "step_7": true,
+    "semantic_task_pass": true
+  }
+}

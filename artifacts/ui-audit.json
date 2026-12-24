@@ -1,0 +1,27 @@
+{
+  "passed": 10,
+  "total": 10,
+  "checks": {
+    "desktop_no_overflow": true,
+    "measured_report": true,
+    "initial_failure_visible": true,
+    "prev_disabled_initial": true,
+    "world_switch_real": true,
+    "final_success_visible": true,
+    "final_next_disabled": true,
+    "mobile_no_overflow": true,
+    "step_back_recovers_failure": true,
+    "keyboard_focus_next": true
+  },
+  "browser": "Chromium",
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ]
+}

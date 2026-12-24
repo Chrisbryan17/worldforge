@@ -1,0 +1,10 @@
+{
+  "passed": 3,
+  "total": 3,
+  "checks": [
+    "no-op rejected",
+    "reference accepted",
+    "missing counted as failure"
+  ],
+  "model_runs": 0
+}
